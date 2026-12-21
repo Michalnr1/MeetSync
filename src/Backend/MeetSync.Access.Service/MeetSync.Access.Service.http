@@ -1,0 +1,11 @@
+@MeetSync.Access.Service_HostAddress = http://localhost:5198
+
+GET {{MeetSync.Access.Service_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{MeetSync.Access.Service_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

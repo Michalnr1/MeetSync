@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <OutputType>Exe</OutputType>
+    <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="xunit.runner.json" CopyToOutputDirectory="IfDifferent" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3.mtp-v2" Version="3.2.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Backend\MeetSync.Access.Service\MeetSync.Access.Service.csproj" />
+    <ProjectReference Include="..\..\src\Backend\MeetSync.Booking.Service\MeetSync.Booking.Service.csproj" />
+    <ProjectReference Include="..\..\src\Backend\MeetSync.Cleaning.Worker\MeetSync.Cleaning.Worker.csproj" />
+    <ProjectReference Include="..\..\src\Backend\MeetSync.Gateway\MeetSync.Gateway.csproj" />
+    <ProjectReference Include="..\..\src\Clients\MeetSync.Client.Shared\MeetSync.Client.Shared.csproj" />
+    <ProjectReference Include="..\..\src\Clients\MeetSync.Web\MeetSync.Web.csproj" />
+    <ProjectReference Include="..\..\src\EdgeIoT\MeetSync.IoT.Abstractions\MeetSync.IoT.Abstractions.csproj" />
+    <ProjectReference Include="..\..\src\EdgeIoT\MeetSync.IoT.Adapters.Gpio\MeetSync.IoT.Adapters.Gpio.csproj" />
+    <ProjectReference Include="..\..\src\EdgeIoT\MeetSync.IoT.Adapters.Simulator\MeetSync.IoT.Adapters.Simulator.csproj" />
+    <ProjectReference Include="..\..\src\EdgeIoT\MeetSync.IoT.Controller\MeetSync.IoT.Controller.csproj" />
+    <ProjectReference Include="..\..\src\Shared\MeetSync.Contracts\MeetSync.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Shared\MeetSync.Domain.Core\MeetSync.Domain.Core.fsproj" />
+    <ProjectReference Include="..\..\src\Shared\MeetSync.ServiceDefaults\MeetSync.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,32 @@
+<Solution>
+  <Folder Name="/Solution Items/" />
+  <Folder Name="/src/" />
+  <Folder Name="/src/Backend/">
+    <Project Path="src/Backend/MeetSync.Access.Service/MeetSync.Access.Service.csproj" Id="d0fcc26f-2afc-45d5-82e8-22bee551bf07" />
+    <Project Path="src/Backend/MeetSync.Booking.Service/MeetSync.Booking.Service.csproj" Id="0def3d75-cbf9-46b1-bc42-de3166bae906" />
+    <Project Path="src/Backend/MeetSync.Cleaning.Worker/MeetSync.Cleaning.Worker.csproj" Id="67d64717-107f-4797-b9de-a11b7b53e583" />
+    <Project Path="src/Backend/MeetSync.Gateway/MeetSync.Gateway.csproj" Id="08fd2d49-fce4-48f8-b017-f8e09a34f564" />
+  </Folder>
+  <Folder Name="/src/Clients/">
+    <Project Path="src/Clients/MeetSync.App.MAUI/MeetSync.App.MAUI.csproj" Id="14aba4a0-8439-462b-87de-eafa6a263544" />
+    <Project Path="src/Clients/MeetSync.Client.Shared/MeetSync.Client.Shared.csproj" Id="05dda443-94ef-4729-afd0-a697ad90cb21" />
+    <Project Path="src/Clients/MeetSync.Web/MeetSync.Web.csproj" Id="534d3bb0-0e24-4809-a069-c34b318628b3" />
+  </Folder>
+  <Folder Name="/src/EdgeIoT/">
+    <Project Path="src/EdgeIoT/MeetSync.IoT.Abstractions/MeetSync.IoT.Abstractions.csproj" Id="f54b8b89-7601-4744-a805-29728134a758" />
+    <Project Path="src/EdgeIoT/MeetSync.IoT.Adapters.Gpio/MeetSync.IoT.Adapters.Gpio.csproj" Id="b2f61a6a-457d-4a8e-b867-df854b0a19ab" />
+    <Project Path="src/EdgeIoT/MeetSync.IoT.Adapters.Simulator/MeetSync.IoT.Adapters.Simulator.csproj" Id="530ce6ef-c842-42a7-981a-d1d1315be744" />
+    <Project Path="src/EdgeIoT/MeetSync.IoT.Controller/MeetSync.IoT.Controller.csproj" Id="5a7d7352-f42a-4af1-a086-61f179c709ce" />
+  </Folder>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/MeetSync.Contracts/MeetSync.Contracts.csproj" Id="c9ea63b1-08be-4abe-9870-6b332a0af36d" />
+    <Project Path="src/Shared/MeetSync.Domain.Core/MeetSync.Domain.Core.fsproj" Id="2a208407-77b5-4f5f-9e28-a6f271537f14" />
+    <Project Path="src/Shared/MeetSync.ServiceDefaults/MeetSync.ServiceDefaults.csproj" Id="3a6fdb19-6e64-4f52-b704-1268c74d9d77" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MeetSync.Architecture.Tests/MeetSync.Architecture.Tests.csproj" Id="9cb345a9-b7a9-4e52-97a5-7e07688433a6" />
+    <Project Path="tests/MeetSync.Domain.Core.Tests/MeetSync.Domain.Core.Tests.fsproj" Id="11d6cace-6738-4db7-8948-5d3e296ba1bf" />
+    <Project Path="tests/MeetSync.Integration.Tests/MeetSync.Integration.Tests.csproj" Id="2d5bfb65-4880-40cb-b0f7-e3cfa6ea5669" />
+    <Project Path="tests/MeetSync.LoadTests/MeetSync.LoadTests.csproj" Id="6061034f-eec4-43b9-a6c5-4999ef02f62f" />
+  </Folder>
+</Solution>
