@@ -1,0 +1,34 @@
+<Project>
+  <PropertyGroup>
+    <Company>MeetSync</Company>
+    <Product>MeetSync</Product>
+    <Authors>MeetSync Team</Authors>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+
+    <!-- Enable .NET code analyzers across the solution -->
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
+    <!-- Enforce zero warnings in Release / CI builds (excluding MAUI platform bindings) -->
+    <TreatWarningsAsErrors Condition="'$(Configuration)' == 'Release' and '$(UseMaui)' != 'true'">true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- C# 15 specific settings (excluded from F# projects) -->
+  <PropertyGroup Condition="'$(MSBuildProjectExtension)' == '.csproj'">
+    <LangVersion>15</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- F# specific settings -->
+  <PropertyGroup Condition="'$(MSBuildProjectExtension)' == '.fsproj'">
+    <LangVersion>latest</LangVersion>
+    <Tailcalls>true</Tailcalls>
+    <DisableImplicitFSharpCoreReference>true</DisableImplicitFSharpCoreReference>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(MSBuildProjectExtension)' == '.fsproj'">
+    <PackageReference Include="FSharp.Core" />
+  </ItemGroup>
+</Project>

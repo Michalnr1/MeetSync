@@ -1,5 +1,10 @@
 <Solution>
-  <Folder Name="/Solution Items/" />
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+  </Folder>
   <Folder Name="/src/" />
   <Folder Name="/src/Backend/">
     <Project Path="src/Backend/MeetSync.Access.Service/MeetSync.Access.Service.csproj" Id="d0fcc26f-2afc-45d5-82e8-22bee551bf07" />
