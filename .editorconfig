@@ -48,3 +48,10 @@ indent_size = 4
 [*.py]
 indent_size = 4
 max_line_length = 100
+
+# Analyzer severity overrides
+[*.cs]
+# Allow standard ILogger extension methods without failing Release builds (use [LoggerMessage] selectively on hot paths)
+dotnet_diagnostic.CA1848.severity = none
+# Allow namespace/identifier names like 'Shared' or 'Error' (VB.NET compatibility is not required)
+dotnet_diagnostic.CA1716.severity = none
