@@ -1,0 +1,88 @@
+name: meetsync
+
+services:
+  meetsync-postgres:
+    image: postgres:19-alpine
+    container_name: meetsync-postgres
+    restart: unless-stopped
+    environment:
+      TZ: UTC
+      PGTZ: UTC
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      PG_MIGRATOR_PASSWORD: ${PG_MIGRATOR_PASSWORD}
+      PG_BOOKING_PASSWORD: ${PG_BOOKING_PASSWORD}
+      PG_ACCESS_APP_PASSWORD: ${PG_ACCESS_APP_PASSWORD}
+      PG_AUDIT_WRITER_PASSWORD: ${PG_AUDIT_WRITER_PASSWORD}
+      PG_CLEANING_PASSWORD: ${PG_CLEANING_PASSWORD}
+      PG_BACKUP_PASSWORD: ${PG_BACKUP_PASSWORD}
+    command:
+      - postgres
+      - -c
+      - max_connections=200
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - synchronous_commit=on
+      - -c
+      - wal_level=replica
+      - -c
+      - timezone=UTC
+    volumes:
+      # PostgreSQL 18+ mounts the parent directory; PGDATA lives in /var/lib/postgresql/19/docker
+      - pgdata:/var/lib/postgresql
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    networks:
+      - meetsync-internal-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  meetsync-rabbitmq:
+    image: rabbitmq:4.4-management-alpine
+    container_name: meetsync-rabbitmq
+    restart: unless-stopped
+    environment:
+      TZ: UTC
+      RABBITMQ_DEFAULT_VHOST: ${RABBITMQ_DEFAULT_VHOST}
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
+    volumes:
+      - mqdata:/var/lib/rabbitmq
+      - ./rabbitmq/rabbitmq.conf:/etc/rabbitmq/conf.d/20-meetsync.conf:ro
+    networks:
+      - meetsync-internal-net
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+networks:
+  meetsync-public-net:
+    name: meetsync-public-net
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.1.0/24
+  meetsync-internal-net:
+    name: meetsync-internal-net
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.2.0/24
+
+volumes:
+  pgdata:
+    name: meetsync_pgdata
+  pgwal_archive:
+    name: meetsync_pgwal_archive
+  pgbackup_local:
+    name: meetsync_pgbackup_local
+  mqdata:
+    name: meetsync_mqdata
