@@ -13,7 +13,7 @@
 - [x] `P0-01` Solution skeleton (18 projects), CPM (`Directory.Packages.props`), `global.json` (MTP) *(Area 1)*
 - [x] `P0-02` F# `MeetSync.Domain.Core` (state machines, scheduling, pricing, `InteropFacade`) + `FsCheck` tests *(Area 1)*
 - [x] `P0-03` Local Docker Compose infrastructure (PostgreSQL 19 + init roles/`btree_gist`, RabbitMQ 4.4, MinIO, Mailpit) *(Area 1)*
-- [~] `P0-04` GitHub Actions CI (`ci.yml`), `main` Ruleset protection, `AGENTS.md` & implementation plan *(Area 1)*
+- [x] `P0-04` GitHub Actions CI (`ci.yml`), `main` Ruleset protection, `AGENTS.md` & implementation plan *(Area 1)*
 
 ### Phase 1 — Shared Contracts & Guardrails (Unblocks Parallel Work)
 - [ ] `P1-01` `MeetSync.Contracts` (REST DTOs, RabbitMQ events, SignalR messages) *(Area 1 — review Area 2 & 3)*
