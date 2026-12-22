@@ -1,0 +1,41 @@
+services:
+  meetsync-postgres:
+    ports:
+      - "127.0.0.1:5432:5432"
+
+  meetsync-rabbitmq:
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+
+  # Local S3-compatible object storage replacing cloud S3 in dev (E2 section 8.2.1)
+  meetsync-minio:
+    image: cgr.dev/chainguard/minio:latest
+    container_name: meetsync-minio
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    command: server /data --console-address ":9001"
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    volumes:
+      - miniodata:/data
+    networks:
+      - meetsync-internal-net
+
+  # Local SMTP capture server with web inbox for INT-05 e-mail testing
+  meetsync-mailpit:
+    image: axllent/mailpit:latest
+    container_name: meetsync-mailpit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+    networks:
+      - meetsync-internal-net
+
+volumes:
+  miniodata:
+    name: meetsync_miniodata
