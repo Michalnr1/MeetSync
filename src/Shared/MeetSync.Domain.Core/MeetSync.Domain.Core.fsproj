@@ -6,7 +6,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="Library.fs" />
+    <Compile Include="DomainErrors.fs" />
+    <Compile Include="DomainTypes.fs" />
+    <Compile Include="StateMachines.fs" />
+    <Compile Include="SchedulingEngine.fs" />
+    <Compile Include="PricingEngine.fs" />
+    <Compile Include="InteropFacade.fs" />
   </ItemGroup>
 
 </Project>
