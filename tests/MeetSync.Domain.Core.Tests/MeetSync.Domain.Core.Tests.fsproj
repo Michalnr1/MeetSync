@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
@@ -8,11 +8,15 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="Tests.fs" />
+    <Compile Include="StateMachineTests.fs" />
+    <Compile Include="SchedulingEngineTests.fs" />
+    <Compile Include="PricingEngineTests.fs" />
+    <Compile Include="InteropAndPropertyTests.fs" />
     <Content Include="xunit.runner.json" CopyToOutputDirectory="IfDifferent" />
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="FsCheck.Xunit.v3" />
     <PackageReference Include="xunit.v3.mtp-v2" />
   </ItemGroup>
 
