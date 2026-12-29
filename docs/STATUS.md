@@ -16,7 +16,7 @@
 - [x] `P0-04` GitHub Actions CI (`ci.yml`), `main` Ruleset protection, `AGENTS.md` & implementation plan *(Area 1)*
 
 ### Phase 1 — Shared Contracts & Guardrails (Unblocks Parallel Work)
-- [ ] `P1-01` `MeetSync.Contracts` (REST DTOs, RabbitMQ events, SignalR messages) *(Area 1 — review Area 2 & 3)*
+- [x] `P1-01` `MeetSync.Contracts` (REST DTOs, RabbitMQ events, SignalR messages) *(Area 1 — review Area 2 & 3)*
 - [ ] `P1-02` `MeetSync.ServiceDefaults` (Serilog, OpenTelemetry, `TimeProvider`, JWT/RBAC, HealthChecks, Brotli) *(Area 1)*
 - [ ] `P1-03` `MeetSync.Architecture.Tests` (`NetArchTest` rules for E2 section 9.2) *(Area 1)*
 
